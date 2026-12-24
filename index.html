@@ -15,12 +15,12 @@ p{color:var(--dim);margin:14px 0 22px}.hero p{max-width:510px;font-size:19px}.pr
 figure{margin:0;text-align:center}canvas{width:100%;aspect-ratio:1.18;display:block}figcaption{color:var(--dim);font:12px Consolas,monospace}
 .bar{border-top:1px solid var(--line);padding:32px 0}#grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 article{padding:30px;background:var(--card);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}
-article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:center}
+article.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:center}
 article img{width:100%;border-radius:9px;display:block}article small{color:var(--accent);display:block;margin-bottom:24px}article .actions{margin-top:auto}
 aside{padding:60px 0 40px}footer{border-top:1px solid var(--line);padding:32px 0 48px}
-@media(max-width:750px){header{height:68px}nav{gap:14px}.hero,#grid,article:first-child{grid-template-columns:1fr}.hero{padding:48px 0 28px}.hero p{font-size:17px}figure{width:min(95%,350px);margin:20px auto 0}article{padding:22px}h1{font-size:clamp(53px,13vw,80px)}.actions{gap:15px}.bar{gap:20px}.bar nav{gap:16px}header a:first-child{display:none}}
+@media(max-width:750px){header{height:68px}nav{gap:14px}.hero,#grid,article.featured{grid-template-columns:1fr}.hero{padding:48px 0 28px}.hero p{font-size:17px}figure{width:min(95%,350px);margin:20px auto 0}article{padding:22px}h1{font-size:clamp(53px,13vw,80px)}.actions{gap:15px}.bar{gap:20px}.bar nav{gap:16px}header a:first-child{display:none}}
 </style>
-<header><b>ANK<em>.</em></b><nav><a href="#work" data-tr="Projeler">Projects</a><a href="https://github.com/Ali8183">GitHub ↗</a><button id="lang">TR</button><button id="theme" aria-label="Toggle theme">◐</button></nav></header>
+<header><b>ANK<em>.</em></b><nav><a href="#work" data-tr="Projeler">Projects</a><a href="https://github.com/Ali8183">GitHub ↗</a><button id="lang">TR</button><button id="theme" aria-label="Toggle theme / Temayı değiştir">◐</button></nav></header>
 <main><section class="hero"><div><small><em>●</em> <span data-tr="Yazılım mühendisliği · Samsun Üniversitesi">Software engineering · Samsun University</span></small>
 <h1>Ali Nursin<br>Karacan<em>.</em></h1>
 <p data-tr="Masaüstü araçları ve web uygulamaları geliştiriyorum. Yapay zekâ projelerimde Türkçe belgelerde kaynak bulma ve görüntülerde nesne tespiti üzerine çalışıyorum.">I build desktop tools and web applications. My AI projects focus on finding evidence in Turkish documents and detecting objects in images.</p>
@@ -52,7 +52,8 @@ function show(){
  projects.forEach(([group,slug,name,stack,en,t],i)=>{
  if(filter&&filter!==group)return
  let el=document.createElement('article'),url='https://github.com/Ali8183/'+slug
- let info='<small>'+String(i+1).padStart(2,'0')+' / '+stack+'</small><h3>'+name+'</h3><p>'+(tr?t:en)+'</p><div class="actions"><a href="'+url+'">'+(tr?'Kodu incele':'View source')+' ↗</a>'+(slug==='DataVizAi'?'<a href="https://data-viz-ai-seven.vercel.app/">Demo ↗</a>':'')+'</div>'
+ if(i===0)el.className='featured'
+ let info='<small lang="en">'+String(i+1).padStart(2,'0')+' / '+stack+'</small><h3>'+name+'</h3><p>'+(tr?t:en)+'</p><div class="actions"><a href="'+url+'">'+(tr?'Kodu incele':'View source')+' ↗</a>'+(slug==='pulsedesk'?'<a href="https://pulsedesk-8tji.onrender.com/">Demo ↗</a>':slug==='DataVizAi'?'<a href="https://data-viz-ai-seven.vercel.app/">Demo ↗</a>':'')+'</div>'
  el.innerHTML=i?info:'<div>'+info+'</div><a href="'+url+'/tree/main/docs/screenshots"><img alt="Atölye Pusula" src="https://raw.githubusercontent.com/Ali8183/ai-web-blueprint/HEAD/docs/screenshots/home-1440x900.png"></a>'
  $('#grid').append(el)
  })}
